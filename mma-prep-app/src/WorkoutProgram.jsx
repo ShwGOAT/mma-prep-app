@@ -1,9 +1,11 @@
+
 import { useState } from "react";
 
 const PHASES = [
-  { id: 1, weeks: "1–3", label: "Base Rebuild", color: "#4ade80", desc: "Reset work capacity. Reawaken the engine without burning out." },
-  { id: 2, weeks: "4–6", label: "Build the Engine", color: "#f59e0b", desc: "Intensity goes up. Rest shrinks. Conditioning takes center stage." },
-  { id: 3, weeks: "7–8", label: "Sharpen", color: "#f87171", desc: "Reduce volume, peak intensity. Arrive ready, not wrecked." },
+  { id: 1, weeks: "1–2", label: "Run First", color: "#4ade80", desc: "Lock in the running habit. 2 miles x3/week is the priority. Conditioning is secondary." },
+  { id: 2, weeks: "3–4", label: "Introduce Conditioning", color: "#f59e0b", desc: "2 runs/week + 1 conditioning session. Building both engines simultaneously." },
+  { id: 3, weeks: "5–6", label: "Full Mix", color: "#f87171", desc: "2 miles x3 + 2 conditioning days. The hardest block. This is where you adapt." },
+  { id: 4, weeks: "7–8", label: "Full Program", color: "#a78bfa", desc: "Everything running — 2 miles x3 + full conditioning. Arrive at the gym ready." },
 ];
 
 const MORNING_ROUTINE = {
@@ -30,41 +32,44 @@ const MORNING_ROUTINE = {
       { time: "10 min", activity: "Shadow boxing rounds", detail: "2x 3-min rounds, 1 min rest. Move with purpose. Visualize an opponent." },
       { time: "5 min", activity: "Breathwork", detail: "Box breathing, 5 rounds. Lock in recovery mechanics." },
     ],
+    4: [
+      { time: "5 min", activity: "Jump rope — intervals", detail: "30 sec fast / 30 sec easy x5. Hit it hard." },
+      { time: "5 min", activity: "Mobility + explosive sprawls", detail: "Full flow + 10 explosive sprawls. Sharp and fast." },
+      { time: "10 min", activity: "Shadow boxing rounds", detail: "2x 3-min rounds, 1 min rest. Full combos, head movement, level changes." },
+      { time: "5 min", activity: "Breathwork", detail: "Box breathing, 5 rounds. You need this recovery tool now more than ever." },
+    ],
   },
 };
 
 const FULL_PROGRAM = {
   1: {
-    label: "Phase 1 — Weeks 1–3",
+    label: "Phase 1 — Weeks 1–2: Run First",
+    runNote: "🏃 RUNNING PRIORITY: 2 miles on Mon / Wed / Fri. Easy conversational pace. Build the habit before anything else.",
     days: {
       Monday: {
-        type: "strength",
-        label: "Full Body Strength A",
-        duration: "55–65 min",
+        type: "run",
+        label: "2-Mile Run + Strength A",
+        duration: "70–80 min",
         blocks: [
-          { name: "Warm-up", items: ["5 min jump rope", "Arm circles, hip mobility, leg swings"] },
-          { name: "Main Lifts (3x8, 60–90 sec rest)", items: ["Barbell Back Squat", "Barbell Romanian Deadlift", "Dumbbell Bench Press", "Barbell Bent-Over Row"] },
+          { name: "2-Mile Run (Priority)", items: ["Run first — before lifting", "Easy conversational pace. Don't race it.", "Wet packed sand at the waterline if at the beach", "Track your time — this is your Week 1 baseline"] },
+          { name: "Strength — Full Body A (3x8, 90 sec rest)", items: ["Barbell Back Squat", "Barbell Romanian Deadlift", "Dumbbell Bench Press", "Barbell Bent-Over Row"] },
           { name: "Accessory (3x12)", items: ["Dumbbell Lunges", "Cable or Band Face Pulls", "Plank — 3x45 sec"] },
-          { name: "Finisher", items: ["3 rounds: 10 burpees + 20 jump rope"] },
         ],
       },
       Tuesday: {
-        type: "cardio",
-        label: "Cardio / Conditioning",
-        duration: "40 min",
+        type: "active",
+        label: "Active Recovery",
+        duration: "20–30 min",
         blocks: [
-          { name: "Warm-up", items: ["5 min easy jump rope"] },
-          { name: "Jump Rope Intervals (10 rounds)", items: ["30 sec fast / 90 sec easy", "Both feet, then alternate single leg"] },
-          { name: "Bike or Rower (if available)", items: ["15 min easy, zone 2 effort (conversational pace)"] },
-          { name: "Cool-down", items: ["5 min stretch: hip flexors, hamstrings, thoracic spine"] },
+          { name: "Light movement only", items: ["30 min walk", "Light stretching or foam rolling", "Legs need to recover — you ran and lifted yesterday"] },
         ],
       },
       Wednesday: {
         type: "run",
-        label: "Steady-State Run",
-        duration: "30–35 min",
+        label: "2-Mile Run",
+        duration: "25–35 min",
         blocks: [
-          { name: "Outside Run", items: ["Easy conversational pace the whole time", "Do NOT push the pace — this is aerobic base building", "Focus on breathing through your nose as much as possible"] },
+          { name: "2-Mile Run", items: ["Same easy conversational pace", "Focus on breathing through your nose as much as possible", "Notice if it feels easier than Monday — it will by Week 2"] },
           { name: "Post-run", items: ["5 min walk cool-down", "Hip flexor and calf stretch"] },
         ],
       },
@@ -74,20 +79,18 @@ const FULL_PROGRAM = {
         duration: "55–65 min",
         blocks: [
           { name: "Warm-up", items: ["5 min jump rope", "Band activation: pull-aparts, clamshells"] },
-          { name: "Main Lifts (3x8, 60–90 sec rest)", items: ["Trap Bar Deadlift (or conventional)", "Dumbbell Incline Press", "Pull-Ups or Lat Pulldown (3x8)", "Dumbbell Shoulder Press"] },
+          { name: "Main Lifts (3x8, 90 sec rest)", items: ["Trap Bar Deadlift (or conventional)", "Dumbbell Incline Press", "Pull-Ups or Lat Pulldown", "Dumbbell Shoulder Press"] },
           { name: "Accessory (3x12)", items: ["KB or DB Goblet Squat", "Single-Arm DB Row", "Ab Wheel or Hanging Knee Raises x15"] },
-          { name: "Finisher", items: ["3 rounds: 10 sprawls + 15 mountain climbers + 10 squat jumps"] },
+          { name: "Finisher", items: ["3 rounds: 10 sprawls + 15 mountain climbers"] },
         ],
       },
       Friday: {
-        type: "cardio",
-        label: "HIIT Conditioning",
-        duration: "40 min",
+        type: "run",
+        label: "2-Mile Run",
+        duration: "25–35 min",
         blocks: [
-          { name: "Warm-up", items: ["5 min jump rope"] },
-          { name: "Circuit — 3 Rounds (40 on / 20 off)", items: ["Burpees", "Jumping Lunges", "Mountain Climbers", "Sprawls", "Shadow Boxing (hard)"] },
-          { name: "Rest 2 min between rounds", items: [] },
-          { name: "Cool-down", items: ["5 min walk", "Full body stretch"] },
+          { name: "2-Mile Run — 3rd of the week", items: ["You've now hit the gym's 2 miles x3 target", "Keep it easy — this is the third run of the week", "By Week 2 this should feel manageable"] },
+          { name: "Post-run", items: ["5 min walk", "Full body stretch"] },
         ],
       },
       Saturday: {
@@ -95,7 +98,7 @@ const FULL_PROGRAM = {
         label: "Active Recovery",
         duration: "20–30 min",
         blocks: [
-          { name: "Optional light activity", items: ["30 min walk", "Light stretching or yoga", "Foam rolling — focus on quads, hip flexors, thoracic spine"] },
+          { name: "Optional light activity", items: ["30 min walk", "Light stretching or yoga", "Foam rolling — quads, hip flexors, calves (running muscles)"] },
         ],
       },
       Sunday: {
@@ -107,7 +110,8 @@ const FULL_PROGRAM = {
     },
   },
   2: {
-    label: "Phase 2 — Weeks 4–6",
+    label: "Phase 2 — Weeks 3–4: Introduce Conditioning",
+    runNote: "🏃 RUNNING: 2 miles on Wed + Fri. CONDITIONING: Added Tuesday. You're at 2 runs + 1 conditioning session this phase.",
     days: {
       Monday: {
         type: "strength",
@@ -118,27 +122,28 @@ const FULL_PROGRAM = {
           { name: "Superset 1 — 4x8 (45 sec rest)", items: ["A: Barbell Back Squat", "B: Pull-Ups"] },
           { name: "Superset 2 — 4x10 (45 sec rest)", items: ["A: Dumbbell RDL", "B: Dumbbell Bench Press"] },
           { name: "Superset 3 — 3x12 (30 sec rest)", items: ["A: Goblet Squat", "B: Band Face Pulls"] },
-          { name: "Finisher — 4 rounds", items: ["10 burpees + 15 jump squats + 10 sprawls", "Rest 60 sec between rounds"] },
+          { name: "Finisher — 3 rounds", items: ["10 burpees + 15 jump squats + 10 sprawls", "Rest 60 sec between rounds"] },
         ],
       },
       Tuesday: {
         type: "cardio",
-        label: "Rounds Conditioning",
-        duration: "45 min",
+        label: "First Conditioning Session",
+        duration: "40 min",
         blocks: [
-          { name: "Warm-up", items: ["5 min jump rope"] },
-          { name: "Rounds — 5x (40 on / 20 off per exercise)", items: ["Shadow Boxing", "Burpees", "Jumping Lunges", "Sprawl to Push-Up", "Mountain Climbers"] },
-          { name: "Rest 90 sec between full rounds", items: [] },
-          { name: "Cool-down", items: ["5 min stretch"] },
+          { name: "Warm-up", items: ["5 min easy jump rope"] },
+          { name: "Circuit — 3 Rounds (40 on / 20 off)", items: ["Burpees", "Jumping Lunges", "Mountain Climbers", "Sprawls", "Shadow Boxing (hard)"] },
+          { name: "Rest 2 min between rounds", items: [] },
+          { name: "Cool-down", items: ["5 min walk + stretch"] },
+          { name: "Note", items: ["This is new this phase — don't go too hard week 3. Build into it week 4."] },
         ],
       },
       Wednesday: {
         type: "run",
-        label: "Fartlek Run",
-        duration: "35–40 min",
+        label: "2-Mile Run",
+        duration: "25–35 min",
         blocks: [
-          { name: "Run Structure", items: ["10 min easy warm-up", "20 min fartlek: every 3–4 min, surge hard for 45–60 sec, then ease back", "5 min easy cool-down"] },
-          { name: "Note", items: ["Fartlek = unstructured surges. React to landmarks (next lamppost, top of the hill). This mimics fight pace changes."] },
+          { name: "2-Mile Run", items: ["Same route as Phase 1 if possible — track your progress", "Starting to feel easier? Good. That's the adaptation.", "Try to run it slightly faster than your Phase 1 pace"] },
+          { name: "Post-run", items: ["5 min walk cool-down", "Hip flexor and calf stretch"] },
         ],
       },
       Thursday: {
@@ -154,14 +159,12 @@ const FULL_PROGRAM = {
         ],
       },
       Friday: {
-        type: "cardio",
-        label: "Heavy Conditioning",
-        duration: "45 min",
+        type: "run",
+        label: "2-Mile Run",
+        duration: "25–35 min",
         blocks: [
-          { name: "Warm-up", items: ["5 min jump rope"] },
-          { name: "Block 1 — Jump Rope (10 rounds)", items: ["40 sec fast / 20 sec rest"] },
-          { name: "Block 2 — Bag or Shadow Circuit (4 rounds)", items: ["5 min hard output, 1 min rest", "Mix: boxing combos, knees, footwork, level changes"] },
-          { name: "Cool-down", items: ["5 min easy walk + stretch"] },
+          { name: "2-Mile Run", items: ["Second run of the week", "Push the pace slightly on the second mile if feeling good", "Note your time — compare to Week 1 Friday"] },
+          { name: "Post-run", items: ["5 min walk + full stretch"] },
         ],
       },
       Saturday: {
@@ -169,7 +172,7 @@ const FULL_PROGRAM = {
         label: "Active Recovery",
         duration: "20–30 min",
         blocks: [
-          { name: "Optional", items: ["Light walk or easy bike", "Foam roll + stretch", "Focus on recovering well — week 4–6 is demanding"] },
+          { name: "Optional", items: ["Light walk or easy bike", "Foam roll + stretch", "You added conditioning this week — recover properly"] },
         ],
       },
       Sunday: {
@@ -181,16 +184,89 @@ const FULL_PROGRAM = {
     },
   },
   3: {
-    label: "Phase 3 — Weeks 7–8",
+    label: "Phase 3 — Weeks 5–6: Full Mix",
+    runNote: "🏃 RUNNING: 2 miles on Mon / Wed / Fri. CONDITIONING: Tue + Thu. This is the hardest block — both engines running simultaneously.",
     days: {
       Monday: {
+        type: "run",
+        label: "2-Mile Run + Strength A",
+        duration: "70–80 min",
+        blocks: [
+          { name: "2-Mile Run (first)", items: ["Run before lifting — same rule as Phase 1", "You should be noticeably faster than Week 1 baseline", "Push the pace on mile 2 — you're stronger now"] },
+          { name: "Strength — Supersets (4x8, 45 sec rest)", items: ["Superset: Barbell Squat + Pull-Ups", "Superset: DB RDL + Bench Press", "Superset: Goblet Squat + Face Pulls"] },
+          { name: "Finisher", items: ["3 rounds: 10 burpees + 10 sprawls + 10 box jumps"] },
+        ],
+      },
+      Tuesday: {
+        type: "cardio",
+        label: "Rounds Conditioning",
+        duration: "45 min",
+        blocks: [
+          { name: "Warm-up", items: ["5 min jump rope"] },
+          { name: "Rounds — 5x (40 on / 20 off per exercise)", items: ["Shadow Boxing", "Burpees", "Jumping Lunges", "Sprawl to Push-Up", "Mountain Climbers"] },
+          { name: "Rest 90 sec between full rounds", items: [] },
+          { name: "Cool-down", items: ["5 min stretch"] },
+        ],
+      },
+      Wednesday: {
+        type: "run",
+        label: "2-Mile Fartlek Run",
+        duration: "25–35 min",
+        blocks: [
+          { name: "2-Mile Fartlek Run", items: ["Cover 2 miles but add surges: every 3–4 min, push hard for 45 sec then ease back", "This mimics fight pace changes — burst + recover + burst", "Fartlek = unstructured surges, react to landmarks"] },
+          { name: "Post-run", items: ["5 min walk cool-down", "Hip flexor and calf stretch"] },
+        ],
+      },
+      Thursday: {
+        type: "cardio",
+        label: "Heavy Conditioning",
+        duration: "45 min",
+        blocks: [
+          { name: "Warm-up", items: ["5 min jump rope"] },
+          { name: "Block 1 — Jump Rope (10 rounds)", items: ["40 sec fast / 20 sec rest"] },
+          { name: "Block 2 — Shadow Circuit (4 rounds)", items: ["5 min hard output, 1 min rest", "Mix: boxing combos, knees, footwork, level changes, sprawls"] },
+          { name: "Cool-down", items: ["5 min easy walk + stretch"] },
+        ],
+      },
+      Friday: {
+        type: "run",
+        label: "2-Mile Run — 3rd of Week",
+        duration: "25–35 min",
+        blocks: [
+          { name: "2-Mile Run", items: ["Third run of the week — legs will be tired", "Don't skip it — this is where the real conditioning adaptation happens", "Easy pace is fine. Just cover the distance."] },
+          { name: "Post-run", items: ["5 min walk", "Full body stretch — you've earned it"] },
+        ],
+      },
+      Saturday: {
         type: "strength",
         label: "Maintenance Strength",
-        duration: "50 min",
+        duration: "45 min",
         blocks: [
-          { name: "Warm-up", items: ["5 min jump rope + sprawls"] },
-          { name: "Main Lifts — 3x6 (keep it crisp, not maximal)", items: ["Barbell Squat", "Deadlift", "Bench Press", "Pull-Ups"] },
-          { name: "Note", items: ["Moderate weight. You're maintaining, not building. Save energy for conditioning."] },
+          { name: "Warm-up", items: ["5 min jump rope"] },
+          { name: "Main Lifts — 3x6 (keep it crisp)", items: ["Barbell Squat", "Trap Bar Deadlift", "Pull-Ups", "Dumbbell Press"] },
+          { name: "Note", items: ["Moderate weight only — you've run 3x and conditioned 2x this week. This is maintenance, not PR day."] },
+        ],
+      },
+      Sunday: {
+        type: "rest",
+        label: "Full Rest",
+        duration: "",
+        blocks: [{ name: "Rest day", items: ["Critical recovery day. Week 5–6 is the hardest block — sleep and eat well."] }],
+      },
+    },
+  },
+  4: {
+    label: "Phase 4 — Weeks 7–8: Full Program",
+    runNote: "🏃 FULL PROGRAM: 2 miles x3 (Mon/Wed/Fri) + conditioning Tue/Thu + strength. You're doing everything the gym asked for — and more.",
+    days: {
+      Monday: {
+        type: "run",
+        label: "2-Mile Run + Maintenance Strength",
+        duration: "65–75 min",
+        blocks: [
+          { name: "2-Mile Run — Time Trial", items: ["Run it for time — this is your Week 7 benchmark", "Compare to Week 1. The difference will be significant.", "This is the pace you'll bring to the gym"] },
+          { name: "Maintenance Strength — 3x6", items: ["Barbell Squat", "Deadlift", "Bench Press", "Pull-Ups"] },
+          { name: "Note", items: ["Moderate weight — you're sharpening now, not building."] },
         ],
       },
       Tuesday: {
@@ -205,23 +281,14 @@ const FULL_PROGRAM = {
       },
       Wednesday: {
         type: "run",
-        label: "Steady + Surge Run",
-        duration: "35 min",
+        label: "2-Mile Surge Run",
+        duration: "25–35 min",
         blocks: [
-          { name: "Run", items: ["10 min easy", "15 min at a pace that's uncomfortable but sustainable", "10 min easy cool-down"] },
+          { name: "2-Mile Run", items: ["Mile 1: comfortable but honest pace", "Mile 2: push. Run it faster than mile 1.", "Negative splits (second mile faster) = race-ready fitness"] },
+          { name: "Post-run", items: ["5 min walk cool-down", "Hip flexors, calves, hamstrings"] },
         ],
       },
       Thursday: {
-        type: "strength",
-        label: "Maintenance Strength",
-        duration: "50 min",
-        blocks: [
-          { name: "Warm-up", items: ["5 min jump rope + mobility"] },
-          { name: "Main Lifts — 3x6", items: ["Trap Bar Deadlift", "Incline DB Press", "DB Shoulder Press", "Single-Arm DB Row"] },
-          { name: "Finisher", items: ["2 rounds: 10 sprawls + 10 box jumps + 20 jump rope (hard 30 sec)"] },
-        ],
-      },
-      Friday: {
         type: "cardio",
         label: "Fight Rounds — Peak",
         duration: "50 min",
@@ -231,19 +298,28 @@ const FULL_PROGRAM = {
           { name: "Cool-down", items: ["Full stretch, breathwork"] },
         ],
       },
+      Friday: {
+        type: "run",
+        label: "2-Mile Run — Final of the Week",
+        duration: "25–35 min",
+        blocks: [
+          { name: "2-Mile Run", items: ["Last run of the week. Easy and strong.", "You're now consistently doing 2 miles x3/week AND full conditioning", "This is exactly what the gym wanted — and you've exceeded it"] },
+          { name: "Post-run", items: ["Full stretch. Reflect on how far you've come from Week 1."] },
+        ],
+      },
       Saturday: {
         type: "active",
         label: "Active Recovery",
         duration: "20 min",
         blocks: [
-          { name: "Easy movement", items: ["Light walk, foam roll, breathwork"] },
+          { name: "Easy movement", items: ["Light walk, foam roll, breathwork", "Week 7–8 you're tapering volume slightly", "Arrive at the gym fresh, not beaten up"] },
         ],
       },
       Sunday: {
         type: "rest",
         label: "Full Rest",
         duration: "",
-        blocks: [{ name: "Rest day", items: ["You've earned it."] }],
+        blocks: [{ name: "Rest day", items: ["You've done the work. Rest is part of training."] }],
       },
     },
   },
@@ -252,15 +328,15 @@ const FULL_PROGRAM = {
 const TYPE_COLORS = {
   strength: { bg: "#1e3a5f", accent: "#60a5fa", label: "STRENGTH" },
   cardio: { bg: "#3b1f00", accent: "#f59e0b", label: "CONDITIONING" },
-  run: { bg: "#1a3320", accent: "#4ade80", label: "CARDIO / RUN" },
+  run: { bg: "#1a3320", accent: "#4ade80", label: "2-MILE RUN" },
   active: { bg: "#2d1f3d", accent: "#a78bfa", label: "ACTIVE RECOVERY" },
   rest: { bg: "#1c1c1c", accent: "#6b7280", label: "REST" },
 };
 
-export default function MMAProgram() {
+export default function WorkoutProgram() {
+  const [view, setView] = useState("program");
   const [activePhase, setActivePhase] = useState(1);
   const [activeDay, setActiveDay] = useState("Monday");
-  const [view, setView] = useState("program"); // 'program' | 'morning'
   const [morningPhase, setMorningPhase] = useState(1);
 
   const days = Object.keys(FULL_PROGRAM[activePhase].days);
@@ -326,7 +402,7 @@ export default function MMAProgram() {
 
       <div style={{ maxWidth: 680, margin: "0 auto", padding: "20px 16px 60px" }}>
 
-        {/* ═══════════ MORNING ROUTINE ═══════════ */}
+        {/* MORNING ROUTINE */}
         {view === "morning" && (
           <div>
             <div style={{ marginBottom: 20 }}>
@@ -337,7 +413,7 @@ export default function MMAProgram() {
             </div>
 
             <div style={{ display: "flex", gap: 8, marginBottom: 20 }}>
-              {[1, 2, 3].map(p => (
+              {[1, 2, 3, 4].map(p => (
                 <button key={p} className="tab-btn" onClick={() => setMorningPhase(p)} style={{
                   flex: 1,
                   padding: "10px 8px",
@@ -351,40 +427,21 @@ export default function MMAProgram() {
                   border: morningPhase === p ? "none" : "1px solid #1f1f1f",
                   textAlign: "center",
                 }}>
-                  PHASE {p}<br />
+                  P{p}<br />
                   <span style={{ fontWeight: 400, fontSize: 9 }}>WKS {PHASES[p - 1].weeks}</span>
                 </button>
               ))}
             </div>
 
-            <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 16 }}>
-              <div style={{ fontSize: 18, fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700, color: "#fff" }}>
-                PHASE {morningPhase} — MORNING
-              </div>
-              <div style={{ fontSize: 11, color: "#666", fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.08em" }}>
-                · {MORNING_ROUTINE.duration}
-              </div>
-            </div>
-
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               {MORNING_ROUTINE.phases[morningPhase].map((item, i) => (
                 <div key={i} className="block-item" style={{
-                  background: "#111",
-                  borderRadius: 8,
-                  padding: "14px 16px",
-                  border: "1px solid #1a1a1a",
-                  display: "flex",
-                  gap: 14,
-                  alignItems: "flex-start",
+                  background: "#111", borderRadius: 8, padding: "14px 16px",
+                  border: "1px solid #1a1a1a", display: "flex", gap: 14, alignItems: "flex-start",
                 }}>
                   <div style={{
-                    minWidth: 42,
-                    fontSize: 10,
-                    fontFamily: "'Barlow Condensed', sans-serif",
-                    fontWeight: 700,
-                    color: PHASES[morningPhase - 1].color,
-                    letterSpacing: "0.05em",
-                    paddingTop: 2,
+                    minWidth: 42, fontSize: 10, fontFamily: "'Barlow Condensed', sans-serif",
+                    fontWeight: 700, color: PHASES[morningPhase - 1].color, letterSpacing: "0.05em", paddingTop: 2,
                   }}>{item.time}</div>
                   <div>
                     <div style={{ fontSize: 14, fontWeight: 500, color: "#fff", marginBottom: 4 }}>{item.activity}</div>
@@ -396,15 +453,16 @@ export default function MMAProgram() {
           </div>
         )}
 
-        {/* ═══════════ FULL PROGRAM ═══════════ */}
+        {/* FULL PROGRAM */}
         {view === "program" && (
           <div>
             {/* Phase selector */}
-            <div style={{ display: "flex", gap: 8, marginBottom: 20 }}>
+            <div style={{ display: "flex", gap: 6, marginBottom: 16, flexWrap: "wrap" }}>
               {PHASES.map(p => (
                 <button key={p.id} className="phase-card tab-btn" onClick={() => { setActivePhase(p.id); setActiveDay("Monday"); }} style={{
                   flex: 1,
-                  padding: "12px 10px",
+                  minWidth: "calc(50% - 4px)",
+                  padding: "10px 8px",
                   background: activePhase === p.id ? p.color : "#111",
                   color: activePhase === p.id ? "#000" : "#555",
                   borderRadius: 8,
@@ -412,29 +470,33 @@ export default function MMAProgram() {
                   fontFamily: "'Barlow Condensed', sans-serif",
                   fontWeight: 700,
                   fontSize: 11,
-                  letterSpacing: "0.08em",
+                  letterSpacing: "0.06em",
                   textAlign: "center",
                   lineHeight: 1.4,
                 }}>
-                  PHASE {p.id}<br />
-                  <span style={{ fontSize: 10, fontWeight: 400 }}>WKS {p.weeks}</span>
+                  PHASE {p.id} · WKS {p.weeks}<br />
+                  <span style={{ fontSize: 10, fontWeight: 600 }}>{p.label}</span>
                 </button>
               ))}
             </div>
 
             {/* Phase description */}
             <div style={{
-              padding: "12px 14px",
-              background: "#111",
-              borderRadius: 8,
-              borderLeft: `3px solid ${PHASES[activePhase - 1].color}`,
-              marginBottom: 20,
-              fontSize: 12,
-              color: "#aaa",
-              lineHeight: 1.6,
+              padding: "12px 14px", background: "#111", borderRadius: 8,
+              borderLeft: `3px solid ${PHASES[activePhase - 1].color}`, marginBottom: 12,
+              fontSize: 12, color: "#aaa", lineHeight: 1.6,
             }}>
               <span style={{ color: PHASES[activePhase - 1].color, fontWeight: 600 }}>{PHASES[activePhase - 1].label} · </span>
               {PHASES[activePhase - 1].desc}
+            </div>
+
+            {/* Running note */}
+            <div style={{
+              padding: "10px 14px", background: "#0f1f0f", borderRadius: 8,
+              border: "1px solid #1a3320", marginBottom: 20,
+              fontSize: 12, color: "#4ade80", lineHeight: 1.6,
+            }}>
+              {FULL_PROGRAM[activePhase].runNote}
             </div>
 
             {/* Day pills */}
@@ -448,11 +510,9 @@ export default function MMAProgram() {
                     padding: "7px 12px",
                     background: isActive ? ts.accent : "#111",
                     color: isActive ? "#000" : "#666",
-                    borderRadius: 20,
-                    fontSize: 11,
+                    borderRadius: 20, fontSize: 11,
                     fontFamily: "'Barlow Condensed', sans-serif",
-                    fontWeight: 700,
-                    letterSpacing: "0.06em",
+                    fontWeight: 700, letterSpacing: "0.06em",
                     border: isActive ? "none" : "1px solid #1f1f1f",
                   }}>{day.slice(0, 3).toUpperCase()}</button>
                 );
@@ -463,10 +523,8 @@ export default function MMAProgram() {
             {dayData && (
               <div>
                 <div style={{
-                  background: typeStyle.bg,
-                  borderRadius: "10px 10px 0 0",
-                  padding: "16px 18px",
-                  borderTop: `3px solid ${typeStyle.accent}`,
+                  background: typeStyle.bg, borderRadius: "10px 10px 0 0",
+                  padding: "16px 18px", borderTop: `3px solid ${typeStyle.accent}`,
                 }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
                     <div>
@@ -507,7 +565,6 @@ export default function MMAProgram() {
               </div>
             )}
 
-            {/* Daily reminder */}
             <div style={{ marginTop: 16, padding: "12px 14px", background: "#111", borderRadius: 8, border: "1px solid #1a1a1a", fontSize: 11, color: "#666", lineHeight: 1.6, textAlign: "center" }}>
               🌅 Don't forget your <span style={{ color: "#4ade80", cursor: "pointer" }} onClick={() => setView("morning")}>morning routine</span> — 20 min before work, every day.
             </div>
